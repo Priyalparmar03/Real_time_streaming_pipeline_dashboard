@@ -1,8 +1,5 @@
 # Real-Time Streaming Pipeline with Live ML Scoring
 
-![CI](https://github.com/<your-username>/realtime-ml-pipeline/actions/workflows/ci.yml/badge.svg)
-![CD](https://github.com/<your-username>/realtime-ml-pipeline/actions/workflows/cd.yml/badge.svg)
-
 A real-time data engineering + machine learning pipeline: live crypto trade ticks are ingested from Binance, streamed through Kafka, aggregated in sliding windows, scored for anomalies with an ML model, stored in ClickHouse, and visualized on a live Flask dashboard.
 
 Built as a portfolio project for the **DEAI Erasmus Mundus** application, specifically to demonstrate DE and AI working together as one engineered system — not a notebook demo, and not a hand-wavy anomaly count.
@@ -72,8 +69,8 @@ realtime-ml-pipeline/
 ├── requirements.txt
 ├── .env.example
 ├── .github/workflows/
-│   ├── ci.yml                 # lint → test+coverage → docker build validation
-│   └── cd.yml                 # build + push images to GHCR on merge to main
+│   ├── ci.yml                
+│   └── cd.yml                 
 ├── producer/
 │   ├── binance_ws_client.py
 │   ├── kafka_producer.py
@@ -84,15 +81,15 @@ realtime-ml-pipeline/
 │   ├── schemas.py
 │   └── Dockerfile
 ├── common/
-│   └── features.py            # shared feature engineering (used by scorer + evaluator)
+│   └── features.py            
 ├── ml/
 │   ├── train_isolation_forest.py
 │   ├── scorer.py
-│   └── evaluate.py            # precision/recall/F1 vs. z-score baseline
+│   └── evaluate.py           
 ├── storage/
-│   └── clickhouse_schema.sql  # scored_ticks, raw_ticks, pipeline_events
+│   └── clickhouse_schema.sql  
 ├── dashboard/
-│   ├── app.py                 # SimulatedFeed + ClickHouseFeed, toggled by env var
+│   ├── app.py                
 │   ├── templates/index.html
 │   ├── static/{css,js}/
 │   └── Dockerfile
