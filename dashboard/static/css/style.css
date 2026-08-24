@@ -1,0 +1,195 @@
+:root {
+  --bg: #0a0d13;
+  --panel: #10141d;
+  --panel-alt: #141a25;
+  --border: #212836;
+  --text: #e6e9ef;
+  --text-muted: #6f7a8c;
+  --amber: #ffb454;
+  --cyan: #5ec8d8;
+  --red: #ff5c6c;
+  --green: #4ade80;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(94, 200, 216, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(255, 180, 84, 0.05), transparent 40%);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: baseline; gap: 12px; }
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: inline-block;
+}
+
+.pulse { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 180, 84, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 180, 84, 0); }
+}
+
+.status {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+}
+
+/* ---------- Ticker ---------- */
+.ticker-wrap {
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-alt);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: 13px;
+  animation: scroll 22s linear infinite;
+  color: var(--text-muted);
+}
+.ticker span { margin-right: 40px; }
+.ticker .up { color: var(--green); }
+.ticker .down { color: var(--red); }
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---------- Layout ---------- */
+.grid {
+  padding: 24px 28px 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- KPIs ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+.kpi-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+}
+.kpi-value {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--amber);
+}
+.kpi-value.accent-red { color: var(--red); }
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px 20px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.panel-head h2 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  margin: 0;
+  color: var(--text);
+}
+.log-hint { font-size: 11px; color: var(--text-muted); }
+
+/* ---------- Symbol tabs ---------- */
+.symbol-tabs { display: flex; gap: 6px; }
+.tab {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.tab.active { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+
+/* ---------- Log console ---------- */
+.log-console {
+  height: 260px;
+  overflow-y: auto;
+  font-size: 12.5px;
+  line-height: 1.9;
+}
+.log-line { display: flex; gap: 10px; }
+.log-ts { color: var(--text-muted); flex-shrink: 0; }
+.log-level {
+  flex-shrink: 0;
+  width: 64px;
+  font-weight: 600;
+}
+.log-level.system { color: var(--cyan); }
+.log-level.warn { color: var(--amber); }
+.log-level.anomaly { color: var(--red); }
+.log-msg { color: var(--text); }
+
+@media (max-width: 640px) {
+  .topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

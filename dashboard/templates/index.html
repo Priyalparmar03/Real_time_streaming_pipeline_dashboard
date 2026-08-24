@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipeline Console — Real-Time ML Scoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot pulse"></span>
+    <span class="brand-name">PIPELINE CONSOLE</span>
+    <span class="brand-sub">real-time ingestion · scoring · storage</span>
+  </div>
+  <div class="status" id="conn-status">
+    <span class="status-dot"></span> LIVE
+  </div>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<main class="grid">
+
+  <section class="kpis" id="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Ticks Processed</div>
+      <div class="kpi-value" id="kpi-ticks">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Anomalies Flagged</div>
+      <div class="kpi-value accent-red" id="kpi-anomalies">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Anomaly Rate</div>
+      <div class="kpi-value" id="kpi-rate">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Throughput</div>
+      <div class="kpi-value" id="kpi-throughput">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Symbols Active</div>
+      <div class="kpi-value" id="kpi-symbols">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Uptime</div>
+      <div class="kpi-value" id="kpi-uptime">—</div>
+    </div>
+  </section>
+
+  <section class="panel chart-panel">
+    <div class="panel-head">
+      <h2>Live Price &amp; Anomaly Flags</h2>
+      <div class="symbol-tabs" id="symbol-tabs">
+        {% for s in symbols %}
+        <button class="tab {{ 'active' if loop.first }}" data-symbol="{{ s }}">{{ s }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <canvas id="priceChart" height="110"></canvas>
+  </section>
+
+  <section class="panel log-panel">
+    <div class="panel-head">
+      <h2>Event Log</h2>
+      <span class="log-hint">newest first</span>
+    </div>
+    <div class="log-console" id="log-console"></div>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

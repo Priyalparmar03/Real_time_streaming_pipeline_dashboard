@@ -1,0 +1,88 @@
+version: "3.8"
+
+services:
+  # Redpanda: Kafka-compatible broker, lighter than running full Kafka +
+  # Zookeeper locally. Swap for Confluent's Kafka image if you specifically
+  # need Kafka (not just the wire protocol) for your writeup.
+  redpanda:
+    image: redpandadata/redpanda:v24.1.9
+    container_name: redpanda
+    command:
+      - redpanda start
+      - --smp 1
+      - --overprovisioned
+      - --node-id 0
+      - --kafka-addr PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://redpanda:9092
+    ports:
+      - "9092:9092"
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: clickhouse
+    ports:
+      - "8123:8123"   # HTTP interface (used by clickhouse-connect)
+      - "9000:9000"   # native protocol
+    volumes:
+      - ./storage/clickhouse_schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - clickhouse-data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  producer:
+    build:
+      context: .
+      dockerfile: producer/Dockerfile
+    container_name: producer
+    depends_on:
+      - redpanda
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
+      PRICE_TICKS_TOPIC: price-ticks
+      SYMBOLS: btcusdt,ethusdt,solusdt
+    restart: unless-stopped
+
+  consumer:
+    build:
+      context: .
+      dockerfile: consumer/Dockerfile
+    container_name: consumer
+    depends_on:
+      redpanda:
+        condition: service_started
+      clickhouse:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
+      PRICE_TICKS_TOPIC: price-ticks
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: 8123
+      CLICKHOUSE_DB: pipeline
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    container_name: dashboard
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    environment:
+      USE_CLICKHOUSE: "true"
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: 8123
+      CLICKHOUSE_DB: pipeline
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+volumes:
+  clickhouse-data:
