@@ -1,20 +1,3 @@
-"""
-Flask dashboard for the real-time streaming + ML scoring pipeline.
-
-In the full pipeline, this app queries ClickHouse (which is fed by the
-Kafka consumer + ML scorer). To let you run and demo the dashboard
-today without standing up Kafka/ClickHouse first, this file includes a
-`SimulatedFeed` that generates realistic price ticks, rolling KPIs, an
-anomaly detector (IsolationForest), and a log stream in a background
-thread.
-
-Two data-access backends are provided behind the same interface
-(`kpis()`, `series_for()`, `logs_snapshot()`): SimulatedFeed (default,
-no infra needed) and ClickHouseFeed (real storage layer, used once
-Kafka/consumer/ClickHouse are running). Toggle with USE_CLICKHOUSE=true
-in the environment. Routes and the frontend are unaware of which one
-is active.
-"""
 import json
 import os
 import random
@@ -28,19 +11,15 @@ from dotenv import find_dotenv, load_dotenv
 from flask import Flask, jsonify, render_template
 from sklearn.ensemble import IsolationForest
 
-# find_dotenv() walks up from the current directory, so this still finds
-# .env at the project root even though app.py runs from inside dashboard/
+
 load_dotenv(find_dotenv())
 
 app = Flask(__name__)
 
 SYMBOLS = ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
-WINDOW_SIZE = 300  # ticks kept per symbol for charting/scoring
+WINDOW_SIZE = 300  
 
 
-# --- SWAP FOR CLICKHOUSE ---
-# Everything in this class stands in for: Binance WS -> Kafka -> consumer
-# aggregation -> ClickHouse. Replace with real components once built.
 class SimulatedFeed:
     def __init__(self):
         self.lock = threading.Lock()
@@ -56,8 +35,6 @@ class SimulatedFeed:
         threading.Thread(target=self._run, daemon=True).start()
 
     def _warm_start(self):
-        # seed each symbol with synthetic history so the IsolationForest
-        # has something to fit before live scoring begins
         for s in SYMBOLS:
             base = self.price[s]
             hist = []
