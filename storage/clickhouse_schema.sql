@@ -50,19 +50,6 @@ ENGINE = MergeTree
 ORDER BY (symbol, trade_time_ms)
 TTL event_time + INTERVAL 7 DAY;   -- raw ticks are high-volume; keep 7 days
 
--- Structured system/application events: producer connects and
--- reconnects, consumer batch commits, write failures, and anomaly
--- flags. This is the real backing store for the dashboard's Event Log
--- panel — distinct from scored_ticks, which is business data, not logs.
-CREATE TABLE IF NOT EXISTS pipeline.pipeline_events
-(
-    ts              DateTime64(3) DEFAULT now64(3),
-    component       LowCardinality(String),   -- 'producer' | 'consumer' | 'scorer' | 'dashboard'
-    level           LowCardinality(String),   -- 'system' | 'warn' | 'error' | 'anomaly'
-    symbol          LowCardinality(String) DEFAULT '',
-    message         String
-)
-ENGINE = MergeTree
-ORDER BY ts
-TTL ts + INTERVAL 30 DAY;
+.
+
 
