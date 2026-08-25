@@ -202,3 +202,9 @@ Real market data has no ground-truth anomaly labels, so evaluation uses a synthe
 To run the pushed images instead of building locally, update `docker-compose.yml`'s producer/consumer/dashboard entries from `build:` to `image: ghcr.io/<your-username>/realtime-ml-pipeline-<service>:latest` once you've pushed at least once.
 
 
+
+Author 
+
+
+Priyal Parmar 
+
