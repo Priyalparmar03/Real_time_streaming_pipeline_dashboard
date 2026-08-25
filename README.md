@@ -201,28 +201,4 @@ Real market data has no ground-truth anomaly labels, so evaluation uses a synthe
 
 To run the pushed images instead of building locally, update `docker-compose.yml`'s producer/consumer/dashboard entries from `build:` to `image: ghcr.io/<your-username>/realtime-ml-pipeline-<service>:latest` once you've pushed at least once.
 
-## Pushing to GitHub
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: real-time streaming pipeline with live ML scoring"
-git branch -M main
-git remote add origin https://github.com/<your-username>/realtime-ml-pipeline.git
-git push -u origin main
-```
-
-Using GitHub CLI instead:
-
-```bash
-gh repo create realtime-ml-pipeline --public --source=. --remote=origin
-git push -u origin main
-```
-
-Subsequent updates:
-
-```bash
-git add .
-git commit -m "Description of changes"
-git push
-```
