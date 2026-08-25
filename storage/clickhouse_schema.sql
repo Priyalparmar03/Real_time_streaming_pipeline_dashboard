@@ -51,5 +51,14 @@ ORDER BY (symbol, trade_time_ms)
 TTL event_time + INTERVAL 7 DAY;   -- raw ticks are high-volume; keep 7 days
 
 .
-
-
+CREATE TABLE IF NOT EXISTS pipeline.pipeline_events
+(
+    ts              DateTime64(3) DEFAULT now64(3),
+    component       LowCardinality(String),   
+    level           LowCardinality(String),  
+    symbol          LowCardinality(String) DEFAULT '',
+    message         String
+)
+ENGINE = MergeTree
+ORDER BY ts
+TTL ts + INTERVAL 30 DAY;
