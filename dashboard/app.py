@@ -182,10 +182,7 @@ else:
     feed = SimulatedFeed()
 
 
-# ---------------------------------------------------------------------
-# Routes — these stay the same regardless of whether the data behind
-# them is SimulatedFeed or real ClickHouse queries.
-# ---------------------------------------------------------------------
+
 
 @app.route("/")
 def index():
@@ -203,9 +200,6 @@ def api_series(symbol):
     return jsonify(feed.series_for(symbol))
 
 
-@app.route("/api/logs")
-def api_logs():
-    return jsonify(feed.logs_snapshot())
 
 
 if __name__ == "__main__":
