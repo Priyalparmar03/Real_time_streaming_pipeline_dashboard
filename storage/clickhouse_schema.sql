@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS pipeline.scored_ticks
 )
 ENGINE = MergeTree
 ORDER BY (symbol, window_end_ms)
-TTL event_time + INTERVAL 30 DAY;   -- keep 30 days of raw scored data
+TTL event_time + INTERVAL 30 DAY;  
 
 -- 1-minute OHLCV rollup, refreshed incrementally as scored_ticks is written
 CREATE MATERIALIZED VIEW IF NOT EXISTS pipeline.ohlcv_1m
