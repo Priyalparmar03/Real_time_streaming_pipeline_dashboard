@@ -5,7 +5,6 @@ import threading
 import time
 from collections import deque
 from datetime import datetime, timezone
-
 import numpy as np
 from dotenv import find_dotenv, load_dotenv
 from flask import Flask, jsonify, render_template
@@ -198,7 +197,7 @@ def api_kpis():
 def api_series(symbol):
     symbol = symbol.upper()
     return jsonify(feed.series_for(symbol))
-
+    
 @app.route("/api/logs")
 def api_logs():
     return jsonify(feed.logs_snapshot())
