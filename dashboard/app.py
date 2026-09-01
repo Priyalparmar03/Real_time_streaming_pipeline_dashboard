@@ -193,11 +193,7 @@ def api_kpis():
     return jsonify(feed.kpis())
 
 
-@app.route("/api/series/<symbol>")
-def api_series(symbol):
-    symbol = symbol.upper()
-    return jsonify(feed.series_for(symbol))
-    
+
 @app.route("/api/logs")
 def api_logs():
     return jsonify(feed.logs_snapshot())
